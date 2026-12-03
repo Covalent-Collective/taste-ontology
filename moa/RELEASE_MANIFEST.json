@@ -2,8 +2,8 @@
   "files": [
     {
       "path": "server.py",
-      "sha256": "7a7f71c66f0529d7e9a011ede8018c2ed5da22b9644abd94463660aede2b318c",
-      "bytes": 44580
+      "sha256": "a92683c226ae2f90975abc3e76fe38b97effab0fe142459ae0ee79e7cfb0a652",
+      "bytes": 48204
     },
     {
       "path": "editing.py",
@@ -37,8 +37,8 @@
     },
     {
       "path": "local_generation.py",
-      "sha256": "b108ca4ff4df20e4a8951d515a700aacbf71d72c617503336243167d07c63377",
-      "bytes": 39680
+      "sha256": "909951b9129b90e2f47313eec1792c302f3184e56439a6b4a5bba73e3be28571",
+      "bytes": 51575
     },
     {
       "path": "caption_timing.py",
@@ -82,8 +82,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "d1f6f22716e0b3e3d7087287409a2c90be3cda2095c6f08985951a894da087ed",
-      "bytes": 17719
+      "sha256": "d542a5863c2091cba6eabda3677a4490c6b333d57bc038e7c44c0d3a75a734db",
+      "bytes": 19146
     },
     {
       "path": ".env.example",
@@ -102,8 +102,8 @@
     },
     {
       "path": "web/app.js",
-      "sha256": "6d198c28d2edc575eafd514fb55af577c570767cbe3f762c343cde137fb125bc",
-      "bytes": 234308
+      "sha256": "067e5394c1c990f18613b53cf58b07aa4d7b701a085e7afa2c43e9df06279749",
+      "bytes": 239624
     },
     {
       "path": "web/style.css",
@@ -122,8 +122,8 @@
     },
     {
       "path": "scripts/prepare_release.py",
-      "sha256": "f14bcaf00ca473c115bceb9e978f8244adbf9180462cc3522473958e98121529",
-      "bytes": 3432
+      "sha256": "df0415f831d7c2a6c914a9eb649b16cd11d4d8513fc63ee0ffd3c10679d375ed",
+      "bytes": 3489
     },
     {
       "path": "scripts/release_smoke.py",
@@ -192,8 +192,8 @@
     },
     {
       "path": "tests/test_local_generation.py",
-      "sha256": "dde3c1cc05dcdf0c1b51eadd79af23676af55a9258a4b0c80ad77df9262fb49e",
-      "bytes": 14257
+      "sha256": "f2fdbe2dc4d97e632c209c838497963e7b095b92b0f267e7366ac418d6aff5b7",
+      "bytes": 18548
     },
     {
       "path": "docs/taste-materials.md",
@@ -289,6 +289,16 @@
       "path": "assets/fonts/SOURCES.json",
       "sha256": "4372af1b0bc129e932b8f2fcc6c0340b0093a09f4db0a3c3d3fc1e5005f9a733",
       "bytes": 2529
+    },
+    {
+      "path": "tests/test_narrative_api.py",
+      "sha256": "27f0ea5448b7618720dac086c70bb8ddc87498803e5ad8f19cf5dd060bbb26a4",
+      "bytes": 3024
+    },
+    {
+      "path": "tests/test_story_flow.js",
+      "sha256": "9d18a3b6f82f23407e50fea8db4d41b318f16b57045fe9045e8e2de9a34da942",
+      "bytes": 2798
     }
   ],
   "private_data_excluded": true,

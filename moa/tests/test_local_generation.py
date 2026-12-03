@@ -178,4 +178,57 @@ class AgendaBoundaryTests(unittest.TestCase):
         row=g._group_agenda(units[:1])[0]
         self.assertTrue(row['needs_manual_agenda'])
 
+class NarrativeCardTests(unittest.TestCase):
+    def setUp(self):
+        self.s=Store();self.s.ref['analysis']['video']['duration']=6
+    def response(self):
+        return {'cards':[{'id':'agenda-'+str(i),'role':role,'source_unclear':False,'title':title,
+            'summary':summary,'transition':'앞의 생각을 이번 경험의 설명으로 연결합니다.',
+            'question':'내 경험에서 이 생각을 보여 줄 수 있는 일은 무엇인가요?','evidence_ids':['s'+str(i)]}
+            for i,role,title,summary in [(0,'hook','기록을 시작하는 선택','오늘 다시 시작하겠다는 생각을 말합니다.'),(1,'closing','내 이야기를 남기기','나의 이야기를 기록하겠다는 말로 마무리합니다.')]]}
+    def test_all_agendas_covered_readonly_and_bound(self):
+        before=copy.deepcopy(self.s.state);updates=[]
+        with patch.object(g,'_generate',return_value=self.response()):
+            r=g.analyze_narrative(self.s,'work',progress=updates.append)
+        self.assertEqual(before,self.s.state);self.assertEqual(r['status'],'complete')
+        self.assertEqual(r['coverage'],{'total':2,'classified':2,'unclassified':0})
+        self.assertEqual([(c['start'],c['end']) for c in r['cards']],[(0,3),(3,6)])
+        self.assertEqual(r['source_sha256'],'abc');self.assertEqual(len(r['transcript_sha256']),64)
+        self.assertEqual(updates[-1]['completed'],2)
+    def test_invalid_card_is_explicit_partial_not_fake_success(self):
+        response=self.response();response['cards'][1]['evidence_ids']=['s0']
+        with patch.object(g,'_generate',return_value=response):r=g.analyze_narrative(self.s,'work')
+        self.assertEqual(r['status'],'partial');self.assertEqual(len(r['cards']),2)
+        self.assertEqual(r['cards'][1]['status'],'unclassified')
+        self.assertEqual(r['cards'][1]['source_excerpt'],'나의 이야기를 기록해요')
+    def test_model_failure_preserves_all_source_cards(self):
+        with patch.object(g,'_generate',side_effect=ValueError('model unavailable')):r=g.analyze_narrative(self.s,'work')
+        self.assertEqual(r['status'],'unavailable');self.assertEqual(len(r['cards']),2)
+        self.assertTrue(all(c['role'] is None and c['status']=='unclassified' for c in r['cards']))
+    def test_stale_result_rejected_after_model(self):
+        def generate(*args,**kwargs):
+            self.s.ref['transcript']['segments'][0]['text']='바뀐 문장입니다.'
+            return self.response()
+        with patch.object(g,'_generate',side_effect=generate),self.assertRaises(ValueError):g.analyze_narrative(self.s,'work')
+    def test_unseen_visual_claim_rejected(self):
+        response=self.response();response['cards'][0]['transition']='카메라 줌인으로 다음 장면에 관심을 연결합니다.'
+        with patch.object(g,'_generate',return_value=response):r=g.analyze_narrative(self.s,'work')
+        self.assertEqual(r['cards'][0]['status'],'unclassified')
+    def test_deadline_returns_explicit_unclassified_cards(self):
+        with patch.object(g,'NARRATIVE_DEADLINE_SECONDS',0),patch.object(g,'_generate') as model:r=g.analyze_narrative(self.s,'work')
+        model.assert_not_called();self.assertEqual(r['status'],'unavailable')
+
+    def test_unclear_source_and_forward_transition_are_not_classified(self):
+        for change in [{'source_unclear':True},{'transition':'이 이야기는 다음 카드에서 설명할 계획으로 이어집니다.'}]:
+            response=self.response();response['cards'][0].update(change)
+            with patch.object(g,'_generate',return_value=response):r=g.analyze_narrative(self.s,'work')
+            self.assertEqual(r['status'],'partial');self.assertEqual(r['cards'][0]['status'],'unclassified')
+
+    def test_own_story_questions_do_not_copy_reference_or_assume_experience(self):
+        response=self.response();response['cards'][0]['question']='그 영화 채널을 운영한 경험은 무엇인가요?'
+        with patch.object(g,'_generate',return_value=response):r=g.analyze_narrative(self.s,'work')
+        self.assertEqual(r['cards'][0]['question'],g.NARRATIVE_QUESTIONS['hook'])
+        self.assertNotIn('영화',r['cards'][0]['question'])
+        self.assertEqual(r['cards'][0]['question_method'],'role_prompt_template')
+
 if __name__=='__main__':unittest.main()

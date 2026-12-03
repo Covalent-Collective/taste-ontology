@@ -419,6 +419,54 @@ def local_reference_profiles(state):
         return [profile for profile in profiles[:50] if isinstance(profile,dict) and isinstance(profile.get('item_id'),str) and profile.get('source_sha256') and sources.get(profile['item_id'])==profile['source_sha256']]
     except (OSError,ValueError,TypeError):return []
 
+NARRATIVE_JOBS={}
+NARRATIVE_GUARD=threading.RLock()
+def narrative_status(item_id):
+    with LOCK:
+        binding=local_generation.narrative_binding(sys.modules[__name__],item_id)
+        ref=get_item(read_state(),binding['reference_id'])
+        saved=ref.get('narrative_analysis')
+        if saved and any(saved.get(k)!=v for k,v in binding.items()):saved=None
+    key=(str(DATA.resolve()),binding['reference_id'])
+    with NARRATIVE_GUARD:
+        job=NARRATIVE_JOBS.get(key,{'status':'idle'})
+        if job.get('binding') and job['binding']!=binding:job={'status':'idle'}
+        return json.loads(json.dumps({'job':job,'analysis':saved,**binding}))
+
+def start_narrative(item_id,payload):
+    if not isinstance(payload,dict):raise ValueError('분석 요청 형식을 확인하세요.')
+    binding=local_generation.narrative_binding(sys.modules[__name__],item_id)
+    if payload.get('source_sha256')!=binding['source_sha256']:raise ValueError('원본이 바뀌었습니다. 다시 확인하세요.')
+    key=(str(DATA.resolve()),binding['reference_id'])
+    with NARRATIVE_GUARD:
+        old=NARRATIVE_JOBS.get(key,{})
+        if old.get('status') in ('queued','running'):raise ValueError('이 원본의 이야기 흐름 분석이 진행 중입니다. 완료 후 다시 확인하세요.')
+        token=uuid.uuid4().hex
+        NARRATIVE_JOBS[key]={'status':'queued','binding':binding,'token':token,'completed':0,'total':0}
+    def run():
+        def progress(value):
+            with NARRATIVE_GUARD:
+                job=NARRATIVE_JOBS.get(key)
+                if job and job.get('token')==token:job.update({k:v for k,v in value.items() if k in ('completed','total','classified','cards')},status='running')
+        try:
+            progress({})
+            result=local_generation.analyze_narrative(sys.modules[__name__],binding['reference_id'],payload,progress=progress)
+            with LOCK:
+                current=local_generation.narrative_binding(sys.modules[__name__],binding['reference_id'])
+                if current!=binding or any(result.get(k)!=v for k,v in binding.items()):raise ValueError('분석 중 원본 또는 전사가 바뀌어 결과를 저장하지 않았습니다.')
+                state=read_state();ref=get_item(state,binding['reference_id'])
+                previous=ref.get('narrative_analysis')
+                if previous and all(previous.get(k)==v for k,v in binding.items()) and previous.get('coverage',{}).get('classified',0)>result.get('coverage',{}).get('classified',0):
+                    result=dict(result,retained_previous=True)
+                else:
+                    if previous:ref['narrative_analysis_previous']=previous
+                    ref['narrative_analysis']=result;write_state(state)
+            with NARRATIVE_GUARD:NARRATIVE_JOBS[key].update(status=result['status'],retained_previous=result.get('retained_previous',False),completed=result.get('coverage',{}).get('classified',0),total=result.get('coverage',{}).get('total',0))
+        except Exception as exc:
+            with NARRATIVE_GUARD:NARRATIVE_JOBS[key].update(status='error',error=str(exc)[:500])
+    threading.Thread(target=run,daemon=True).start()
+    return narrative_status(item_id)
+
 class Handler(BaseHTTPRequestHandler):
     protocol_version='HTTP/1.1'
     def log_message(self,*args): pass # Never log imported URLs or private content.
@@ -444,8 +492,12 @@ class Handler(BaseHTTPRequestHandler):
             if route=='/api/export': return self.respond(200,state,extra={'Content-Disposition':'attachment; filename="reels-local-backup.json"'})
             state['items']=[i for i in state['items'] if not i.get('archived')]
             state['local_reference_profiles']=local_reference_profiles(state)
-            state.update({'capabilities':{'project_versions':True,'local_ai':True,'footage_flow':True,'google_photos_picker':True,'taste_materials':True,'taste_drafts':True,'reference_plan':True,'reference_flow':True,'video_modes':True,'voiceover':True,'talking_head':True,'ffmpeg':bool(shutil.which('ffmpeg')),'ffprobe':bool(shutil.which('ffprobe'))},'version':VERSION,'local_only':True})
+            state.update({'capabilities':{'project_versions':True,'local_ai':True,'footage_flow':True,'google_photos_picker':True,'taste_materials':True,'taste_drafts':True,'reference_plan':True,'reference_flow':True,'narrative_analysis':True,'video_modes':True,'voiceover':True,'talking_head':True,'ffmpeg':bool(shutil.which('ffmpeg')),'ffprobe':bool(shutil.which('ffprobe'))},'version':VERSION,'local_only':True})
             return self.respond(200,state)
+        narrative=re.fullmatch(r'/api/items/([a-f0-9]{16})/narrative-analysis',route)
+        if narrative:
+            try:return self.respond(200,narrative_status(narrative[1]))
+            except ValueError as exc:return self.respond(400,{'error':str(exc)})
         match=re.fullmatch(r'/api/items/([a-f0-9]{16})/editor',route)
         if match:
             try: return self.respond(200,editing.editor(sys.modules[__name__],match[1]))
@@ -480,7 +532,7 @@ class Handler(BaseHTTPRequestHandler):
             body=self.rfile.read(size)
             if route=='/api/preview':
                 return self.respond(200,preview_export(body,unquote(self.headers.get('X-Filename','export.json')),self.headers.get('X-Include-Messages')=='true',unquote(self.headers.get('X-Own-Name',''))))
-            m=re.fullmatch(r'/api/items/([a-f0-9]{16})/(video|text|evidence|archive|script|transcribe|transcript|storyboard|timeline|footage|render|reference-captions|audio-cues|sound-asset|footage-proposal|footage-link|draft-story|analyze-reference|validate-flow|voiceover-asset|voiceover|talking-head)',route)
+            m=re.fullmatch(r'/api/items/([a-f0-9]{16})/(video|text|evidence|archive|script|transcribe|transcript|storyboard|timeline|footage|render|reference-captions|audio-cues|sound-asset|footage-proposal|footage-link|draft-story|analyze-reference|narrative-analysis|validate-flow|voiceover-asset|voiceover|talking-head)',route)
             if m and m[2]=='voiceover-asset':
                 import voiceover
                 return self.respond(200,voiceover.attach(sys.modules[__name__],m[1],body,unquote(self.headers.get('X-Filename','voice.wav'))))
@@ -538,6 +590,7 @@ class Handler(BaseHTTPRequestHandler):
                 if payload.get('use_reference_flow') is True:
                     timing=short_caption_proposal(result['rows']);result['rows']=timing['rows'];result['warnings']=result.get('warnings',[])+timing['warnings'];result['caption_timing']=timing['timing']
                 return self.respond(200,result)
+            if m and m[2]=='narrative-analysis': return self.respond(202,start_narrative(m[1],payload))
             if m and m[2]=='analyze-reference': return self.respond(200,local_generation.analyze_reference(sys.modules[__name__],m[1],payload))
             if m and m[2]=='footage-proposal':
                 with LOCK: item=get_item(read_state(),m[1]); assets=item.get('footage',[])

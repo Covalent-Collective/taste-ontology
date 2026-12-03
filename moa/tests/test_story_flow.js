@@ -1,0 +1,25 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const source=fs.readFileSync(path.join(__dirname,'../web/app.js'),'utf8');
+const flow={source_sha256:'synthetic-hash',flows:Array.from({length:14},(_,i)=>({start:i,end:i+1,title:'Synthetic point',summary:'Synthetic summary',framing:'Synthetic frame',captions:'Synthetic caption',prompt:'Write your own story',frame_url:'/media/synthetic/frame-'+i+'.jpg',sample_time:i}))};
+const ctx={esc:s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),seconds:s=>s.toFixed(1)};
+vm.createContext(ctx);vm.runInContext(source.slice(source.indexOf('function storyFlowFrame'),source.indexOf('async function loadStoryFlow')),ctx);
+assert(!source.includes('const nanaStoryFlow='));
+assert.equal(flow.flows.length,14);
+flow.flows.forEach((b,n)=>{assert(b.start<b.end);if(n)assert.equal(b.start,flow.flows[n-1].end);for(const k of ['title','summary','framing','captions','prompt'])assert(b[k]);assert(b.frame_url.startsWith('/media/'));});
+const item={analysis:{video:{sha256:flow.source_sha256,cuts:[2,3]}},timeline:{rows:[{}]},transcript:{raw:{segments:[{words:[{start:0,end:1,word:' One'},{start:1,end:2,word:' two'},{start:2,end:3,word:' three'}]}]}}};
+assert.equal(ctx.storyFlowSpeech(item,{start:1,end:2}),'two');
+assert.equal(ctx.storyFlowFrame(item,flow.flows[0]).url,flow.flows[0].frame_url);
+const markup=ctx.storyFlowMarkup(flow,item);
+assert.equal((markup.match(/class="story-flow-card"/g)||[]).length,14);
+assert(markup.includes('실제 컷 수·자막 전환 횟수와 다르며'));
+assert(markup.includes('현재 편집 장면'));assert(markup.includes('화면 변화 후보'));
+const unsafe=structuredClone(flow);unsafe.flows[0].summary='<img onerror=bad>';
+assert(ctx.storyFlowMarkup(unsafe,item).includes('&lt;img onerror=bad&gt;'));
+assert(source.includes('manual.source_sha256===item.analysis?.video?.sha256'));
+assert(source.includes('value.source_sha256!==item.analysis?.video?.sha256'));
+const generic=ctx.narrativeFlow({source_sha256:'synthetic',status:'partial',coverage:{classified:0,total:1},cards:[{start:5,end:6,agenda:'Synthetic agenda',source_excerpt:'Literal <source>',status:'unclassified'}]});
+const html=ctx.storyFlowMarkup(generic,{analysis:{video:{frames:[{time:1,url:'/media/irrelevant.jpg'}],cuts:[]}}});
+assert(html.includes('발화 기반 해석 후보'));assert(html.includes('원본 확인 필요'));assert(html.includes('Literal &lt;source&gt;'));assert(!html.includes('/media/irrelevant.jpg'));assert(html.includes('해석 미완료'));
+
+console.log('Story flow tests passed: 14 continuous beats, reference evidence, escaped copy, approximate count distinctions and source freshness gate.');
