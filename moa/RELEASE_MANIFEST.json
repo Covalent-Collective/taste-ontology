@@ -1,0 +1,298 @@
+{
+  "files": [
+    {
+      "path": "server.py",
+      "sha256": "7a7f71c66f0529d7e9a011ede8018c2ed5da22b9644abd94463660aede2b318c",
+      "bytes": 44580
+    },
+    {
+      "path": "editing.py",
+      "sha256": "aca3508d8946ce195635b858a778149a75f81ce019f1bd09cf7d6aa798287d11",
+      "bytes": 26235
+    },
+    {
+      "path": "rendering.py",
+      "sha256": "a280ef47af8e44336eb2bdd32504a1ad490b756b084526b2480702c436ca9a0f",
+      "bytes": 23685
+    },
+    {
+      "path": "reference_captions.py",
+      "sha256": "0ee40fcbe5a720d1d32e93c8d82caffb53c89b826b7498c3cb64f1e8ed8c51f0",
+      "bytes": 4610
+    },
+    {
+      "path": "audio_cues.py",
+      "sha256": "565afa78c9f7276c1c4165cc5fb238b14659527ed49da861839bb05a5c7ac8f5",
+      "bytes": 2428
+    },
+    {
+      "path": "project_versions.py",
+      "sha256": "fade510bbd20dcbf10a6e3ebfd05130740415ee73fc33dc84b40264c0918f019",
+      "bytes": 9178
+    },
+    {
+      "path": "footage_flow.py",
+      "sha256": "2a3ebc20c6bf3f928620401634f002d45da34904f3ff59b972fc3f9a5cd872c9",
+      "bytes": 10518
+    },
+    {
+      "path": "local_generation.py",
+      "sha256": "b108ca4ff4df20e4a8951d515a700aacbf71d72c617503336243167d07c63377",
+      "bytes": 39680
+    },
+    {
+      "path": "caption_timing.py",
+      "sha256": "9b037c8552b956af6293e825147a3e4f44e86618f28df95513e30859c86eb943",
+      "bytes": 6202
+    },
+    {
+      "path": "voiceover.py",
+      "sha256": "6119329a689c41c891c744ed2080ac6ccb3b9c70a26e65b3e868ba4bbc665529",
+      "bytes": 7939
+    },
+    {
+      "path": "talking_head.py",
+      "sha256": "22cac6e7ceebd3132032777eb6c2c0a90ef548c62d970ba38730b12fa329d8b4",
+      "bytes": 11761
+    },
+    {
+      "path": "taste_materials.py",
+      "sha256": "8f767b7913c2ae098ddbb7e4f248ac01a0b7d806b0fa8060d162effde66a688d",
+      "bytes": 18361
+    },
+    {
+      "path": "google_photos.py",
+      "sha256": "e0343a45356326c057e978c632243403386e243d7938340b7e9b4bb7ad51777d",
+      "bytes": 22937
+    },
+    {
+      "path": "sound_assets.py",
+      "sha256": "754bc4e59bbcbd8b27b6924b117da245bf0a8b202cd2c8cf4767f04b18fe6862",
+      "bytes": 6189
+    },
+    {
+      "path": "portable_runtime.py",
+      "sha256": "cc1118847a29c6b2a0d497d0cd078c4bdde37834b966f5bdcea1ac3da6be1c84",
+      "bytes": 1741
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "570c9387510a35edf1e287600993944ebc8ee5af602c809cf00cd57e2b723779",
+      "bytes": 15
+    },
+    {
+      "path": "README.md",
+      "sha256": "d1f6f22716e0b3e3d7087287409a2c90be3cda2095c6f08985951a894da087ed",
+      "bytes": 17719
+    },
+    {
+      "path": ".env.example",
+      "sha256": "dff253d0b292a264f77baa227cc94f6f59218d02ddba5a5e673aa396d89687d3",
+      "bytes": 725
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "c9ab2509ea7ab72b73bbc5bbcfd0a7d1e9cf8511f775eb5a37eb55e071b66dab",
+      "bytes": 332
+    },
+    {
+      "path": "web/index.html",
+      "sha256": "3cd594838efe3d979b63ca9264612e4ababab11b7b50db43b125514d08b9a5ee",
+      "bytes": 350
+    },
+    {
+      "path": "web/app.js",
+      "sha256": "6d198c28d2edc575eafd514fb55af577c570767cbe3f762c343cde137fb125bc",
+      "bytes": 234308
+    },
+    {
+      "path": "web/style.css",
+      "sha256": "e5fcc2a84f856e8df8739f7662d5f6760550e0445a38e64359c281da21b12591",
+      "bytes": 44591
+    },
+    {
+      "path": "scripts/setup.py",
+      "sha256": "a505d35d50cf93b326321a43191e91ba134f46c383860cc1a83c4981cbba1ce6",
+      "bytes": 794
+    },
+    {
+      "path": "scripts/run.py",
+      "sha256": "291846628d4f7c3e228f2fe97a73c6af1e038217fa5f8d1b600a6f54629d0651",
+      "bytes": 331
+    },
+    {
+      "path": "scripts/prepare_release.py",
+      "sha256": "f14bcaf00ca473c115bceb9e978f8244adbf9180462cc3522473958e98121529",
+      "bytes": 3432
+    },
+    {
+      "path": "scripts/release_smoke.py",
+      "sha256": "b28784068f34aa8fc88223c399310930d2287b14bb7016b2fa25e3d70da76718",
+      "bytes": 5339
+    },
+    {
+      "path": "scripts/local_model.py",
+      "sha256": "e480ab52c706a9f410f1e2b4c91556be87c4cfdc40d93d454bba5ad3cee9f0ee",
+      "bytes": 4095
+    },
+    {
+      "path": "scripts/local_server.py",
+      "sha256": "c7e17ee6adfd29434842a1d37afacbe1f69b31ffceab73079297c222cef8057e",
+      "bytes": 3129
+    },
+    {
+      "path": "tools/local_asr.py",
+      "sha256": "6a673a2dc3dfb0ea3d4f7673b32f3e7c646923ab5abed4be394e5f4ee3d5120c",
+      "bytes": 6195
+    },
+    {
+      "path": "tools/requirements-asr.lock.txt",
+      "sha256": "fb4b9e16c13990261df07cbe4101fe9a1229e1be4873b5a90f19ff08169f123e",
+      "bytes": 384
+    },
+    {
+      "path": "tests/test_private_reference_profiles.py",
+      "sha256": "6795a94529cdba6af106f7f33e2882bf5ca29c52002eca58f17db0b400a62245",
+      "bytes": 1030
+    },
+    {
+      "path": "tests/test_voiceover_http.py",
+      "sha256": "43b19efb4a0cb8a4d2f8588ae138315147ddf575f48f1ee87c2f7d3663e66363",
+      "bytes": 2212
+    },
+    {
+      "path": "tests/test_voiceover.py",
+      "sha256": "f20320ee0285d8484263f582fd6fd3493a86c5ff08c1ed4623e682e2748d9e7e",
+      "bytes": 6059
+    },
+    {
+      "path": "tests/test_talking_head.py",
+      "sha256": "38d946f8c4bf4c8f47c3103a53a5e3720326f2df06114e76f122a7f395267a7e",
+      "bytes": 9663
+    },
+    {
+      "path": "tests/test_caption_timing.py",
+      "sha256": "62c98f22b5fbda8b0a98c1837eb5b8405d78c4a7d31c741803017bf4eea35fd8",
+      "bytes": 6501
+    },
+    {
+      "path": "tests/test_reference_captions.py",
+      "sha256": "af194faec8aafccfc4d23420322be0c5cc93465c3a5e8a7343728ead35f301d3",
+      "bytes": 4128
+    },
+    {
+      "path": "tests/test_workroom_frontend.js",
+      "sha256": "7ed02d838f38c5e3dccf0f9b6016c1a767628186d8b2452370e3ee37b8c8ed09",
+      "bytes": 8959
+    },
+    {
+      "path": "tests/test_story_project.py",
+      "sha256": "1edc08e71662d0e7a52b516b6f42eea2e27600a1992a886d677d308f41b76e05",
+      "bytes": 8661
+    },
+    {
+      "path": "tests/test_local_generation.py",
+      "sha256": "dde3c1cc05dcdf0c1b51eadd79af23676af55a9258a4b0c80ad77df9262fb49e",
+      "bytes": 14257
+    },
+    {
+      "path": "docs/taste-materials.md",
+      "sha256": "669c1f729e023971b1de9ef7e02cf22bda48e1967b97513ef43124c65283816d",
+      "bytes": 7239
+    },
+    {
+      "path": "tests/test_taste_materials.py",
+      "sha256": "593b74e8cbd20457888b2f9997cf4d282bc1473fc68b8fb0ba24e4872d111ecc",
+      "bytes": 9510
+    },
+    {
+      "path": "docs/assets.md",
+      "sha256": "23cba834f9d0b790ebadf6472046224f0086a66cecc7164ffd36905393050718",
+      "bytes": 2945
+    },
+    {
+      "path": "docs/release-readiness.md",
+      "sha256": "4b7b392bccabc5a3c7732617c6f7d29b4db6e423ba16274337b2b3a533014062",
+      "bytes": 9009
+    },
+    {
+      "path": "docs/google-photos.md",
+      "sha256": "b4029cc62fad89e8519460f707188fdc5d3a023ff54a1aa3c8f92869ea4f7d0e",
+      "bytes": 9114
+    },
+    {
+      "path": "docs/local-ai.md",
+      "sha256": "80a820563b8e58958036af11e39bf05876ec8fc76a97c7f417bbee62e0529b65",
+      "bytes": 2692
+    },
+    {
+      "path": "scripts/reference_ocr.swift",
+      "sha256": "322ba3ae5899a46761b4a39787254d4a788796542e7c3d3f6aa80f5628f212bb",
+      "bytes": 4740
+    },
+    {
+      "path": "tests/test_sound_assets.py",
+      "sha256": "89817abb77ca9159e3c0f5311a61dc4ec203c2056348f0cff69afcea5ab018b7",
+      "bytes": 4183
+    },
+    {
+      "path": "tests/test_google_photos.py",
+      "sha256": "c10649062f27c5ea624c64ddfbae60a165b1bf1c988e95b0a51d65c5f1bf671b",
+      "bytes": 11218
+    },
+    {
+      "path": "tests/test_portable_runtime.py",
+      "sha256": "656d632de8572702e3cac3b2e1aeff91d3d547075e603e14d7c38d1411019818",
+      "bytes": 2675
+    },
+    {
+      "path": "assets/fonts/BodoniModa.ttf",
+      "sha256": "550f5e34ee0a828d7941b1fe9bc58b34e5260d3f33a61532e6d0a0114e79a5cf",
+      "bytes": 162104
+    },
+    {
+      "path": "assets/fonts/NotoSerifKR.ttf",
+      "sha256": "11f8d5de6f1b79195efba3828aaa2ec95c1178f5ae976fb23c8d53250a9938f3",
+      "bytes": 23795420
+    },
+    {
+      "path": "assets/fonts/NotoSansKR.ttf",
+      "sha256": "194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252",
+      "bytes": 10414588
+    },
+    {
+      "path": "assets/fonts/NotoSansMono.ttf",
+      "sha256": "2cb2adb378a8f574213e23df697050b83c54c27df465a2015552740b2769a081",
+      "bytes": 1708408
+    },
+    {
+      "path": "assets/fonts/bodonimoda-OFL.txt",
+      "sha256": "931dfe2e0cd3c9443295f5c1d754b8a8403bf060df50c1d5900267ade83d0046",
+      "bytes": 4400
+    },
+    {
+      "path": "assets/fonts/notoserifkr-OFL.txt",
+      "sha256": "5e0da210fb04058a8c0087985d2d456b931c2579811a49655721d3cf0c36b6d6",
+      "bytes": 4350
+    },
+    {
+      "path": "assets/fonts/notosanskr-OFL.txt",
+      "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
+      "bytes": 4388
+    },
+    {
+      "path": "assets/fonts/notosansmono-OFL.txt",
+      "sha256": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a",
+      "bytes": 4396
+    },
+    {
+      "path": "assets/fonts/SOURCES.json",
+      "sha256": "4372af1b0bc129e932b8f2fcc6c0340b0093a09f4db0a3c3d3fc1e5005f9a733",
+      "bytes": 2529
+    }
+  ],
+  "private_data_excluded": true,
+  "git_history_in_candidate": false,
+  "published": false,
+  "application_license": "Destination repository existing CC BY-NC-SA 4.0; root LICENSE unchanged; bundled fonts SIL OFL 1.1"
+}
