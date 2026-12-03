@@ -6,7 +6,12 @@
 
 필수: Python 3.11~3.13, FFmpeg/FFprobe와 H.264/AAC 인코더, 최신 데스크톱 브라우저. 설치된 FFmpeg와 ffprobe가 PATH에 있어야 합니다. macOS Apple Silicon에서 검증하며 Windows/Linux는 구조상 경로를 지원하지만 실제 설치·렌더 검증 전입니다. Mac 전용 Vision OCR과 launchd는 선택 기능입니다.
 
-1. 소스를 새 폴더에 내려받고 터미널에서 그 폴더로 이동합니다.
+1. Git이 설치돼 있다면 터미널에서 아래 명령으로 소스를 내려받고 `moa` 폴더로 이동합니다. Git 없이 [브랜치 ZIP 다운로드](https://github.com/Covalent-Collective/taste-ontology/archive/refs/heads/release/moa-local-studio.zip)를 이용할 경우 압축을 풀고 그 안의 `moa` 폴더를 터미널에서 엽니다. 모아 폴더만 받은 경우 `README.md`와 `scripts/setup.py`가 있는 폴더에서 시작합니다.
+
+   ```sh
+   git clone --branch release/moa-local-studio --single-branch https://github.com/Covalent-Collective/taste-ontology.git
+   cd taste-ontology/moa
+   ```
 2. 운영체제에 맞게 Python과 FFmpeg를 설치합니다. macOS Homebrew 예: `brew install python@3.11 ffmpeg`. Windows/Linux는 공식 Python 및 배포판 FFmpeg 패키지를 사용하고 PATH를 확인합니다.
 3. `python3.11 scripts/setup.py` 실행. Windows에서는 `py -3.11 scripts/setup.py`를 사용합니다. 이 단계는 .venv를 만들고 고정된 Pillow 버전을 PyPI에서 설치합니다.
 4. macOS/Linux: `.venv/bin/python scripts/run.py`. Windows: `.venv\Scripts\python.exe scripts\run.py`.

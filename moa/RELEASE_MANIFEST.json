@@ -82,8 +82,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "132aac81c2ee6e370ec720b8b7a5e878a5ca7d611ef0e3705533066c2a2dbd58",
-      "bytes": 17182
+      "sha256": "d1f6f22716e0b3e3d7087287409a2c90be3cda2095c6f08985951a894da087ed",
+      "bytes": 17719
     },
     {
       "path": ".env.example",
